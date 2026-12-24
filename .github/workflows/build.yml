@@ -13,23 +13,26 @@ jobs:
       - run: cargo build --release --target i686-pc-windows-msvc --features win10plus
       - uses: actions/upload-artifact@v4
         with:
-          name: kmrun-win10plus
+          name: KMRun-win10plus
           path: |
-            target/x86_64-pc-windows-msvc/release/kmrun.exe
-            target/i686-pc-windows-msvc/release/kmrun.exe
+            target/x86_64-pc-windows-msvc/release/KMRun.exe
+            target/i686-pc-windows-msvc/release/KMRun.exe
 
-  win7:
+    win7:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@nightly
         with:
           components: rust-src
-      - run: cargo +nightly build --release --target x86_64-win7-windows-msvc -Zbuild-std=std,panic_abort --features win7
-      - run: cargo +nightly build --release --target i686-win7-windows-msvc -Zbuild-std=std,panic_abort --features win7
-      - uses: actions/upload-artifact@v4
-        with:
-          name: kmrun-win7
-          path: |
-            target/x86_64-win7-windows-msvc/release/kmrun.exe
-            target/i686-win7-windows-msvc/release/kmrun.exe
+      - name: Build Win7 x64
+        shell: pwsh
+        run: |
+          rustup target list | Select-String "win7"
+          $env:RUSTFLAGS = "-C target-feature=+crt-static"
+          cargo +nightly build --release --target x86_64-win7-windows-msvc -Zbuild-std=std,panic_abort --features win7
+      - name: Build Win7 x86
+        shell: pwsh
+        run: |
+          $env:RUSTFLAGS = "-C target-feature=+crt-static"
+          cargo +nightly build --release --target i686-win7-windows-msvc -Zbuild-std=std,panic_abort --features win7

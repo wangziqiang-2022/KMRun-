@@ -1,0 +1,24 @@
+[ui]
+skin = "default"      # default / dark
+transparent = true
+opacity = 0.95
+hide_taskbar = true
+
+[hotkey]
+enabled = true
+trigger = "MouseMiddle"   # 或 "Ctrl+Shift+Space"
+
+[tray]
+enabled = true
+
+[menu]
+clsid_enabled = true
+folders = ["C:\\Windows", "C:\\Users", "D:\\"]
+
+[[menu.programs]]
+name = "记事本"
+path = "notepad.exe"
+
+[[menu.programs]]
+name = "计算器"
+path = "calc.exe"

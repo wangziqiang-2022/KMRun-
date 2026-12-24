@@ -88,7 +88,7 @@ impl eframe::App for KmrunApp {
                 .frame(
                     egui::Frame::none()
                         .fill(skin.bg)
-                        .stroke(egui::Stroke::new(1.0, skin.border))
+                        .stroke(egui::Stroke::new(1.0_f32, skin.border))
                         .rounding(egui::Rounding::same(8.0))
                         .inner_margin(8.0),
                 )

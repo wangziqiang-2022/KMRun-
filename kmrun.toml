@@ -1,20 +1,49 @@
+# ==========================================
+# KMRun 配置文件（与 kmrun.exe 同目录）
+# 修改保存后自动热重载，无需重启程序
+# 快捷键格式示例：
+#   "MouseMiddle"        鼠标中键（默认）
+#   "Ctrl+Shift+Space"   Ctrl + Shift + 空格
+#   "Alt+`"              Alt + 反引号
+#   "Ctrl+Alt+K"         Ctrl + Alt + K
+# ==========================================
+
 [ui]
-skin = "default"      # default / dark
+# 皮肤：default（浅色） / dark（深色）
+skin = "dark"
+
+# 是否开启窗口透明（Win10+ 生效；Win7 需对应构建）
 transparent = true
-opacity = 0.95
+
+# 不透明度 0.0 ~ 1.0（1.0 完全不透明）
+opacity = 0.92
+
+# 是否在任务栏隐藏图标
 hide_taskbar = true
 
 [hotkey]
+# 是否启用全局快捷键
 enabled = true
-trigger = "MouseMiddle"   # 或 "Ctrl+Shift+Space"
+
+# 触发快捷键（鼠标中键或键盘组合）
+trigger = "MouseMiddle"
 
 [tray]
+# 是否显示系统托盘图标（如果全隐藏了，建议保留 true 方便退出）
 enabled = true
 
 [menu]
+# 是否显示 CLSID 特殊文件夹段（回收站/控制面板等）
 clsid_enabled = true
-folders = ["C:\\Windows", "C:\\Users", "D:\\"]
 
+# 常用文件夹（点击直接打开）
+folders = [
+  "C:\\Windows",
+  "C:\\Users",
+  "D:\\",
+]
+
+# 常用程序列表（可继续往下加 [[menu.programs]]）
 [[menu.programs]]
 name = "记事本"
 path = "notepad.exe"
@@ -22,3 +51,7 @@ path = "notepad.exe"
 [[menu.programs]]
 name = "计算器"
 path = "calc.exe"
+
+[[menu.programs]]
+name = "命令提示符"
+path = "cmd.exe"
